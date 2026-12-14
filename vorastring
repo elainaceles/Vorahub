@@ -1,0 +1,29 @@
+local Scripts = {
+    -- VD
+    [6739698191] = "https://shieldelaina.my.id/l/scr_42787bcf511c",
+}
+
+local targetUrl = Scripts[game.PlaceId] or Scripts[game.GameId]
+
+if targetUrl then
+    print("[Loader] Game terdeteksi! Memuat script...")
+
+    local success, err = pcall(function()
+        local source = game:HttpGet(targetUrl)
+        loadstring(source)()
+    end)
+
+    if not success then
+        warn("[Loader] Gagal memuat atau menjalankan script: " .. tostring(err))
+    end
+else
+    warn("[Loader] Game belum didukung. Place ID: " .. tostring(game.PlaceId) .. " | Game ID: " .. tostring(game.GameId))
+
+    pcall(function()
+        game:GetService("StarterGui"):SetCore("SendNotification", {
+            Title = "Script Loader",
+            Text = "Game tidak didukung (ID: " .. tostring(game.PlaceId) .. ")",
+            Duration = 5
+        })
+    end)
+end
