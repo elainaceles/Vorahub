@@ -1,6 +1,7 @@
 local Scripts = {
     -- VD
     [6739698191] = "https://shieldelaina.my.id/l/scr_42787bcf511c",
+    [10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc"
 }
 
 local targetUrl = Scripts[game.PlaceId] or Scripts[game.GameId]
