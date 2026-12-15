@@ -2,30 +2,23 @@ local Scripts = {
     -- VD
     [6739698191] = "https://shieldelaina.my.id/l/scr_42787bcf511c",
     -- AnimePixelLegend
-    [10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc"
+    [10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc",
 }
+local UniversalUrl = "https://shieldelaina.my.id/l/scr_706f19415336"
 
-local targetUrl = Scripts[game.PlaceId] or Scripts[game.GameId]
+local baseUrl = Scripts[game.PlaceId] or Scripts[game.GameId]
+local targetUrl = (baseUrl or UniversalUrl) .. "?_=" .. os.time() .. math.random(1000, 9999)
 
-if targetUrl then
+if baseUrl then
     print("[Loader] Game terdeteksi! Memuat script...")
-
-    local success, err = pcall(function()
-        local source = game:HttpGet(targetUrl)
-        loadstring(source)()
-    end)
-
-    if not success then
-        warn("[Loader] Gagal memuat atau menjalankan script: " .. tostring(err))
-    end
 else
-    warn("[Loader] Game belum didukung. Place ID: " .. tostring(game.PlaceId) .. " | Game ID: " .. tostring(game.GameId))
+    print("[Loader] Game khusus tidak terdeteksi, memuat script Universal...")
+end
 
-    pcall(function()
-        game:GetService("StarterGui"):SetCore("SendNotification", {
-            Title = "Script Loader",
-            Text = "Game tidak didukung (ID: " .. tostring(game.PlaceId) .. ")",
-            Duration = 5
-        })
-    end)
+local success, err = pcall(function()
+    loadstring(game:HttpGet(targetUrl, true))()
+end)
+
+if not success then
+    warn("[Loader] Gagal memuat atau menjalankan script: " .. tostring(err))
 end
