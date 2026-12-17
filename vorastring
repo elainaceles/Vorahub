@@ -5,6 +5,8 @@ local Scripts = {
     [10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc",
     -- 99 Night
     [7326934954] = "https://shieldelaina.my.id/l/scr_055ea7f08e48",
+    -- blade ball
+    [13772394625] = "https://shieldelaina.my.id/l/scr_33e1d218383a",
 }
 local UniversalUrl = "https://shieldelaina.my.id/l/scr_706f19415336"
 
