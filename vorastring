@@ -1,30 +1,49 @@
 local Scripts = {
-    -- VD
-    [6739698191] = "https://shieldelaina.my.id/l/scr_42787bcf511c",
-    -- AnimePixelLegend
-    [10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc",
-    -- 99 Night
-    [7326934954] = "https://shieldelaina.my.id/l/scr_055ea7f08e48",
+    -- vd
+	[6739698191] = "https://shieldelaina.my.id/l/scr_42787bcf511c",
+    -- animepixellegend
+	[10774764208] = "https://shieldelaina.my.id/l/scr_e5223484cddc",
+    -- 99 night
+	[7326934954] = "https://shieldelaina.my.id/l/scr_055ea7f08e48",
     -- blade ball
-    [13772394625] = "https://shieldelaina.my.id/l/scr_33e1d218383a",
-    -- BF
-    [994732206] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
+	[13772394625] = "https://shieldelaina.my.id/l/scr_33e1d218383a",
+    -- blox fruit
+	[2753915549] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
+	[4442272183] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
+	[7449423635] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
+	[994732206] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
 }
 local UniversalUrl = "https://shieldelaina.my.id/l/scr_706f19415336"
 
 local baseUrl = Scripts[game.PlaceId] or Scripts[game.GameId]
-local targetUrl = (baseUrl or UniversalUrl) .. "?_=" .. os.time() .. math.random(1000, 9999)
+local targetUrl = baseUrl or UniversalUrl
 
 if baseUrl then
-    print("[Loader] Game terdeteksi! Memuat script...")
+	print("[Loader] Game terdeteksi! Memuat script...")
 else
-    print("[Loader] Game khusus tidak terdeteksi, memuat script Universal...")
+	print("[Loader] Game khusus tidak terdeteksi, memuat script Universal...")
 end
 
-local success, err = pcall(function()
-    loadstring(game:HttpGet(targetUrl, true))()
+local src = nil
+local fetched = false
+task.spawn(function()
+	src = game:HttpGet(targetUrl, true)
+	fetched = true
 end)
-
-if not success then
-    warn("[Loader] Gagal memuat atau menjalankan script: " .. tostring(err))
+local t0 = os.clock()
+while not fetched and os.clock() - t0 < 15 do
+	task.wait(0.03)
 end
+
+if type(src) ~= "string" or #src == 0 then
+	warn("[Loader] Gagal mengunduh script dari server.")
+	return
+end
+
+local chunk, compileErr = loadstring(src)
+if type(chunk) ~= "function" then
+	warn("[Loader] Gagal compile script: " .. tostring(compileErr))
+	return
+end
+
+chunk()
