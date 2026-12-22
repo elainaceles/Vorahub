@@ -12,6 +12,8 @@ local Scripts = {
 	[4442272183] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
 	[7449423635] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
 	[994732206] = "https://shieldelaina.my.id/l/scr_4b8fe9668cea",
+	-- fish it
+	[6701277882] = "https://shieldelaina.my.id/l/scr_60abaa2877c0",
 }
 local UniversalUrl = "https://shieldelaina.my.id/l/scr_0eb255ec5c10"
 
