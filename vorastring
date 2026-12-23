@@ -16,8 +16,10 @@ local Scripts = {
 	[6701277882] = "https://shieldelaina.my.id/l/scr_60abaa2877c0",
 	-- LAE
 	[8178086002] = "https://shieldelaina.my.id/l/scr_20cad871d38a",
-	--
+	-- Eleons
 	[10066492989] = "https://shieldelaina.my.id/l/scr_add99b40550e",
+	-- Road To Area 51
+	[10776816185] = "https://shieldelaina.my.id/l/scr_bfb1fd0dfb1a",
 }
 local UniversalUrl = "https://shieldelaina.my.id/l/scr_0eb255ec5c10"
 
