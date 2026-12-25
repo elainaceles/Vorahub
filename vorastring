@@ -20,6 +20,9 @@ local Scripts = {
 	[10066492989] = "https://shieldelaina.my.id/l/scr_add99b40550e",
 	-- Road To Area 51
 	[10776816185] = "https://shieldelaina.my.id/l/scr_bfb1fd0dfb1a",
+	-- Ojol Simulator
+	[10777359837] = "https://shieldelaina.my.id/l/scr_6252ee13bd7f",
+	
 }
 local UniversalUrl = "https://shieldelaina.my.id/l/scr_0eb255ec5c10"
 
